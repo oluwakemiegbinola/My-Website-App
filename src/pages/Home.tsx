@@ -98,11 +98,11 @@ export default function Home() {
     
     <br />
     <br /> 
-    <strong>Egbinola Oluwakemi</strong> a
-    Design-focused Full-Stack Software Developer & Digital Product Builder. 
-    I partner with global brands and agencies to build accessible, 
-    high-performing websites and practical web & mobile apps
-    that <strong>solve real-world problems</strong> through practical, impactful software.
+    <strong>Egbinola Oluwakemi</strong>, a Design-Focused Full-Stack Software
+    Developer &amp; Digital Product Builder. I partner with global brands and
+    agencies to build accessible, high-performing websites and web &amp; mobile
+    apps that <strong>solve real-world problems</strong> through practical,
+    impactful software.
   </h2>
 </div>
 
