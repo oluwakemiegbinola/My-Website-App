@@ -1,6 +1,7 @@
 
 import { Link } from 'react-router-dom'
 import Expertise from '../components/Expertise'
+import CursorTrail from '../components/CursorTrail'
 
 const projects = [
   {
@@ -41,12 +42,14 @@ const projects = [
 export default function Home() {
   return (
     <main className="home-page" id="top">
+      <CursorTrail />
 
       {/* HEADER */}
       <header className="home-header">
         <Link to="/" className="home-logo" aria-label="Home">
           E<span>.</span>
         </Link>
+        
 
         <nav className="home-nav">
           <a className="active" href="#selected-work">INFO</a>
@@ -84,17 +87,25 @@ export default function Home() {
       {/* INTRODUCTION */}
       <section className="home-intro">
         <div className="home-intro-label">
+         
+         <br /> 
+         <br /> 
           <span className="home-index">0_</span> INTRO
         </div>
 
-        <div className="home-intro-main">
-          <h2>
-            I'm <strong>Egbinola Oluwakemi</strong>, a Full-Stack Software Developer
-             and Digital Product Builder passionate about creating impactful technology, 
-             developing innovative web and mobile applications, and
-            <strong> solving real-world problems</strong>, through practical software solutions.
-          </h2>
-        </div>
+       <div className="home-intro-main">
+  <h2>
+    
+    <br />
+    <br /> 
+    <strong>Egbinola Oluwakemi</strong> a
+    Design-focused Full-Stack Software Developer & Digital Product Builder. 
+    I partner with global brands and agencies to build accessible, 
+    high-performing websites and practical web & mobile apps
+    that <strong>solve real-world problems</strong> through practical, impactful software.
+  </h2>
+</div>
+
 
         <div className="home-intro-side">
           <img
@@ -218,18 +229,29 @@ export default function Home() {
         <div className="home-technology-content">
           <h2>TOOLS I WORK WITH.</h2>
 
-          <div className="home-tech-list">
-            <span>REACT</span>
-            <span>TYPESCRIPT</span>
-            <span>JAVASCRIPT</span>
-            <span>PHP</span>
-            <span>MYSQL</span>
-            <span>SQL</span>
-            <span>CLOUDFLARE</span>
-            <span>HTML & CSS</span>
-            <span>REST APIs</span>
-            <span>GIT & GITHUB</span>
-          </div>
+          
+<div className="home-tech-list">
+  <div className="home-tech-category">
+    <h4>PROGRAMMING LANGUAGES</h4>
+    <p>JavaScript, TypeScript, PHP, SQL</p>
+  </div>
+
+  <div className="home-tech-category">
+    <h4>FRONTEND</h4>
+    <p>React, HTML, CSS</p>
+  </div>
+
+  <div className="home-tech-category">
+    <h4>BACKEND & INFRASTRUCTURE</h4>
+    <p>Cloudflare, REST APIs, MySQL</p>
+  </div>
+
+  <div className="home-tech-category">
+    <h4>DEVELOPMENT TOOLS</h4>
+    <p>Git, GitHub</p>
+  </div>
+</div>
+
 
           <p>
             My technology stack continues to evolve as I learn, build
@@ -339,31 +361,104 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="home-bottom">
-        <span>
-          © {new Date().getFullYear()} EGBINOLA OLUWAKEMI
-        </span>
+      
+{/* PREMIUM EDITORIAL FOOTER */}
+<footer className="kem-footer">
 
-        <div className="home-footer-socials">
-          <a
-            href="https://www.linkedin.com/in/oluwakemi-egbinola-222792127/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LINKEDIN ↗
-          </a>
+  {/* TOP INFORMATION BAR */}
+  <div className="kem-footer-top">
 
-          <a
-            href="https://github.com/oluwakemiebinola"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GITHUB ↗
-          </a>
-        </div>
+    <span className="kem-footer-role">
+      FULL-STACK SOFTWARE DEVELOPER
+    </span>
 
-        <a href="#top">BACK TO TOP ↑</a>
-      </footer>
+    <div className="kem-footer-middle">
+      SOFTWARE <i>✳</i> TECHNOLOGY <i>✳</i> DIGITAL INNOVATION
+    </div>
+
+    <a href="#top" className="kem-back-top">
+      BACK TO TOP <span>↑</span>
+    </a>
+
+  </div>
+
+  {/* MAIN IDENTITY */}
+  <div className="kem-footer-identity">
+
+    <div className="kem-footer-overline">
+      <span>PERSONAL PORTFOLIO</span>
+      <span>BUILDING WITH PURPOSE · 2026</span>
+    </div>
+
+    <div className="kem-footer-wordmark">
+      EGBINOLA OLUWAKEMI
+    </div>
+
+    <div className="kem-footer-description">
+      <p>
+        DEVELOPING DIGITAL PRODUCTS.
+        <br />
+        SOLVING REAL-WORLD PROBLEMS.
+      </p>
+
+      <Link to="/contact" className="kem-footer-contact">
+        HAVE A PROJECT IN MIND?
+        <span>LET'S TALK ↗</span>
+      </Link>
+    </div>
+
+    <div className="kem-footer-barcode" aria-hidden="true">
+      <span>EG · 001 · 2026</span>
+      <div />
+    </div>
+
+  </div>
+
+  {/* FOOTER NAVIGATION */}
+  <div className="kem-footer-navigation">
+
+    <div className="kem-footer-copyright">
+      <span>© {new Date().getFullYear()}</span>
+      <strong>EGBINOLA OLUWAKEMI</strong>
+    </div>
+
+    <nav className="kem-footer-menu" aria-label="Footer navigation">
+      <Link to="/about">ABOUT</Link>
+      <Link to="/portfolio">PORTFOLIO</Link>
+      <Link to="/research">RESEARCH</Link>
+      <Link to="/projects">PROJECTS</Link>
+      <Link to="/contact">CONTACT</Link>
+    </nav>
+
+    <div className="kem-footer-social">
+      <a
+        href="https://www.linkedin.com/in/oluwakemi-egbinola-222792127/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        IN ↗
+      </a>
+
+      <a
+        href="https://github.com/oluwakemiebinola"
+        target="_blank"
+        rel="noreferrer"
+      >
+        GH ↗
+      </a>
+    </div>
+
+  </div>
+
+  {/* FINAL BASELINE */}
+  <div className="kem-footer-baseline">
+    <span>DESIGNED WITH INTENTION.</span>
+    <span>LAGOS, NIGERIA</span>
+    <span>BACK TO THE BEGINNING ↑</span>
+  </div>
+
+</footer>
+
     </main>
   )
 }
