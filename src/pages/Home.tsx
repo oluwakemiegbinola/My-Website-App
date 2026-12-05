@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import Expertise from '../components/Expertise'
 import CursorTrail from '../components/CursorTrail'
+import Header from '../components/Header'
 
 const projects = [
   {
@@ -43,6 +44,7 @@ export default function Home() {
   return (
     <main className="home-page" id="top">
       <CursorTrail />
+      <Header />
 
       {/* HEADER */}
       <header className="home-header">
