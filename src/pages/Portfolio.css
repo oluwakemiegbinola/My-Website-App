@@ -1,0 +1,647 @@
+
+/* =========================================
+   VHS PORTFOLIO ARCHIVE
+   Scoped to Portfolio page only
+========================================= */
+
+.portfolio-archive {
+  --vhs-bg: #50001f;
+  --vhs-cream: #eee9df;
+  --vhs-red: #a52a2a;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--vhs-bg);
+  color: var(--vhs-cream);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.portfolio-archive *,
+.portfolio-archive *::before,
+.portfolio-archive *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.portfolio-archive-header {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 76px;
+  padding: 0 2.2%;
+  background: var(--vhs-bg);
+  color: var(--vhs-cream);
+}
+
+.portfolio-brand,
+.portfolio-header-title,
+.portfolio-header-nav a {
+  color: var(--vhs-cream);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portfolio-brand {
+  transition: opacity 250ms ease;
+}
+
+.portfolio-brand:hover,
+.portfolio-header-nav a:hover {
+  opacity: 0.65;
+}
+
+.portfolio-header-line {
+  width: 54px;
+  height: 1px;
+  background: var(--vhs-cream);
+}
+
+.portfolio-header-title {
+  margin-right: auto;
+}
+
+.portfolio-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.portfolio-menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  width: 40px;
+  height: 40px;
+  margin-left: 5px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.portfolio-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--vhs-cream);
+  transition: transform 250ms ease;
+}
+
+.portfolio-menu-toggle:hover span:first-child {
+  transform: translateY(-2px);
+}
+
+.portfolio-menu-toggle:hover span:last-child {
+  transform: translateY(2px);
+}
+
+/* MAIN ARCHIVE */
+
+.portfolio-vhs {
+  position: relative;
+  min-height: calc(100vh - 150px);
+  padding: 20px 2.2% 0;
+}
+
+.portfolio-background-glyphs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portfolio-background-glyphs span {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.025);
+  font-family: serif;
+  font-size: 100px;
+  font-weight: 700;
+  transform: rotate(-15deg);
+}
+
+.portfolio-background-glyphs span:nth-child(1) {
+  top: 10%;
+  left: 1%;
+}
+
+.portfolio-background-glyphs span:nth-child(2) {
+  top: 35%;
+  left: 12%;
+}
+
+.portfolio-background-glyphs span:nth-child(3) {
+  right: 3%;
+  top: 15%;
+}
+
+.portfolio-background-glyphs span:nth-child(4) {
+  right: 8%;
+  bottom: 12%;
+}
+
+/* TAPE STAGE */
+
+.portfolio-vhs-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100vh - 170px);
+}
+
+.portfolio-vhs-tapes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(350px, 48vw, 510px);
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+/* Individual tape cover */
+
+.portfolio-vhs-tape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 110px;
+  height: 340px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  background: #1a1518;
+  color: var(--vhs-cream);
+  cursor: pointer;
+  transform-origin: center center;
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 400ms ease,
+    filter 400ms ease;
+  backface-visibility: hidden;
+  box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.25);
+}
+
+.portfolio-vhs-tape img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.portfolio-vhs-tape-spine {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  bottom: 45px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 5px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.04),
+    rgba(0, 0, 0, 0.25)
+  );
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.portfolio-vhs-tape-bottom {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  left: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 2px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.portfolio-vhs-tape-bottom small {
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+  font-size: 8px;
+  font-weight: 400;
+}
+
+/* Featured project */
+
+.portfolio-vhs-feature {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 30;
+  width: clamp(180px, 18vw, 245px);
+  height: clamp(300px, 30vw, 440px);
+  overflow: hidden;
+  border-radius: 2px;
+  background: #270014;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.portfolio-vhs-feature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Project title and arrows */
+
+.portfolio-vhs-project {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 520px) 1fr;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20%;
+  text-align: center;
+}
+
+.portfolio-vhs-project-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.portfolio-vhs-project-info h1 {
+  margin: 0 0 13px;
+  color: var(--vhs-cream);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+  animation: portfolioProjectReveal 450ms ease both;
+}
+
+.portfolio-vhs-project-url {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--vhs-cream);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.portfolio-vhs-project-url:hover {
+  opacity: 0.65;
+}
+
+.portfolio-vhs-project-divider {
+  width: 25px;
+  height: 2px;
+  margin: 12px 0;
+  background: var(--vhs-cream);
+}
+
+.portfolio-vhs-project-info p {
+  margin: 0;
+  color: var(--vhs-cream);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+}
+
+.portfolio-vhs-arrow {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vhs-cream);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  font-weight: 300;
+  cursor: pointer;
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease;
+}
+
+.portfolio-vhs-arrow:hover {
+  opacity: 0.6;
+}
+
+.portfolio-vhs-arrow-left:hover {
+  transform: translateX(-5px);
+}
+
+.portfolio-vhs-arrow-right:hover {
+  transform: translateX(5px);
+}
+
+/* Timeline */
+
+.portfolio-vhs-timeline {
+  position: relative;
+  width: 100%;
+  margin-top: 18px;
+  padding-bottom: 28px;
+}
+
+.portfolio-timeline-years {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--vhs-cream);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.portfolio-timeline-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 16px;
+  border-top: 1px solid rgba(238, 233, 223, 0.8);
+}
+
+.portfolio-timeline-tick {
+  display: block;
+  width: 1px;
+  height: 6px;
+  background: rgba(238, 233, 223, 0.35);
+}
+
+.portfolio-timeline-tick.is-major {
+  height: 16px;
+  background: rgba(238, 233, 223, 0.85);
+}
+
+.portfolio-timeline-track input[type='range'] {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.portfolio-timeline-marker {
+  position: absolute;
+  top: -7px;
+  z-index: 3;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--vhs-cream);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left 300ms ease;
+}
+
+/* Footer */
+
+.portfolio-archive-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 2.2%;
+  color: var(--vhs-cream);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.portfolio-archive-footer a {
+  color: var(--vhs-cream);
+  text-decoration: none;
+}
+
+.portfolio-archive-footer a:hover {
+  opacity: 0.6;
+}
+
+/* Project title animation */
+
+@keyframes portfolioProjectReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .portfolio-header-nav {
+    gap: 25px;
+  }
+
+  .portfolio-vhs-project {
+    padding: 0 12%;
+  }
+
+  .portfolio-vhs-tape {
+    width: 95px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 760px) {
+  .portfolio-archive-header {
+    min-height: 65px;
+    gap: 12px;
+    padding: 0 5%;
+  }
+
+  .portfolio-brand,
+  .portfolio-header-title {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .portfolio-header-line {
+    width: 22px;
+  }
+
+  .portfolio-header-nav {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 15px 5% 20px;
+    background: var(--vhs-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .portfolio-header-nav.is-open {
+    display: flex;
+  }
+
+  .portfolio-header-nav a {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 12px;
+  }
+
+  .portfolio-menu-toggle {
+    width: 28px;
+    height: 35px;
+    gap: 7px;
+  }
+
+  .portfolio-vhs {
+    min-height: calc(100vh - 125px);
+    padding: 10px 5% 0;
+  }
+
+  .portfolio-vhs-stage {
+    min-height: calc(100vh - 150px);
+  }
+
+  .portfolio-vhs-tapes {
+    height: 40vh;
+    min-height: 280px;
+    max-height: 380px;
+    overflow: visible;
+  }
+
+  .portfolio-vhs-tape {
+    width: 70px;
+    height: 230px;
+  }
+
+  .portfolio-vhs-tape-spine {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+
+  .portfolio-vhs-tape-bottom {
+    font-size: 6px;
+  }
+
+  .portfolio-vhs-feature {
+    width: 150px;
+    height: 270px;
+  }
+
+  .portfolio-vhs-project {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    padding: 0;
+  }
+
+  .portfolio-vhs-project-info h1 {
+    margin-bottom: 10px;
+    font-size: 35px;
+    letter-spacing: -1px;
+  }
+
+  .portfolio-vhs-project-url {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+
+  .portfolio-vhs-project-info p {
+    font-size: 10px;
+  }
+
+  .portfolio-vhs-arrow {
+    width: 35px;
+    font-size: 24px;
+  }
+
+  .portfolio-vhs-timeline {
+    margin-top: 25px;
+    padding-bottom: 20px;
+  }
+
+  .portfolio-timeline-years {
+    font-size: 10px;
+  }
+
+  .portfolio-archive-footer {
+    min-height: 55px;
+    padding: 0 5%;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portfolio-header-title {
+    display: none;
+  }
+
+  .portfolio-vhs-tape {
+    width: 58px;
+    height: 200px;
+  }
+
+  .portfolio-vhs-feature {
+    width: 135px;
+    height: 240px;
+  }
+
+  .portfolio-vhs-project-info h1 {
+    font-size: 30px;
+  }
+
+  .portfolio-vhs-project-url {
+    max-width: 200px;
+  }
+
+  .portfolio-archive-footer {
+    font-size: 8px;
+  }
+}

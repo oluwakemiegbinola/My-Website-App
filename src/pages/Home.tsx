@@ -101,7 +101,9 @@ export default function Home() {
     <br />
     <br /> 
     <strong>Egbinola Oluwakemi</strong>, a Design-Focused Full-Stack Software
-    Developer &amp; Digital Product Builder. I partner with global brands and
+    Developer &amp; Digital Product Builder,  and ALX Africa affiliate.
+    <br />
+    I partner with global brands and
     agencies to build accessible, high-performing websites and web &amp; mobile
     apps that <strong>solve real-world problems</strong> through practical,
     impactful software.
@@ -361,105 +363,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      {/* FOOTER */}
-      
-{/* PREMIUM EDITORIAL FOOTER */}
-<footer className="kem-footer">
-
-  {/* TOP INFORMATION BAR */}
-  <div className="kem-footer-top">
-
-    <span className="kem-footer-role">
-      FULL-STACK SOFTWARE DEVELOPER
-    </span>
-
-    <div className="kem-footer-middle">
-      SOFTWARE <i>✳</i> TECHNOLOGY <i>✳</i> DIGITAL INNOVATION
-    </div>
-
-    <a href="#top" className="kem-back-top">
-      BACK TO TOP <span>↑</span>
-    </a>
-
-  </div>
-
-  {/* MAIN IDENTITY */}
-  <div className="kem-footer-identity">
-
-    <div className="kem-footer-overline">
-      <span>PERSONAL PORTFOLIO</span>
-      <span>BUILDING WITH PURPOSE · 2026</span>
-    </div>
-
-    <div className="kem-footer-wordmark">
-      EGBINOLA OLUWAKEMI
-    </div>
-
-    <div className="kem-footer-description">
-      <p>
-        DEVELOPING DIGITAL PRODUCTS.
-        <br />
-        SOLVING REAL-WORLD PROBLEMS.
-      </p>
-
-      <Link to="/contact" className="kem-footer-contact">
-        HAVE A PROJECT IN MIND?
-        <span>LET'S TALK ↗</span>
-      </Link>
-    </div>
-
-    <div className="kem-footer-barcode" aria-hidden="true">
-      <span>EG · 001 · 2026</span>
-      <div />
-    </div>
-
-  </div>
-
-  {/* FOOTER NAVIGATION */}
-  <div className="kem-footer-navigation">
-
-    <div className="kem-footer-copyright">
-      <span>© {new Date().getFullYear()}</span>
-      <strong>EGBINOLA OLUWAKEMI</strong>
-    </div>
-
-    <nav className="kem-footer-menu" aria-label="Footer navigation">
-      <Link to="/about">ABOUT</Link>
-      <Link to="/portfolio">PORTFOLIO</Link>
-      <Link to="/research">RESEARCH</Link>
-      <Link to="/projects">PROJECTS</Link>
-      <Link to="/contact">CONTACT</Link>
-    </nav>
-
-    <div className="kem-footer-social">
-      <a
-        href="https://www.linkedin.com/in/oluwakemi-egbinola-222792127/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        IN ↗
-      </a>
-
-      <a
-        href="https://github.com/oluwakemiebinola"
-        target="_blank"
-        rel="noreferrer"
-      >
-        GH ↗
-      </a>
-    </div>
-
-  </div>
-
-  {/* FINAL BASELINE */}
-  <div className="kem-footer-baseline">
-    <span>DESIGNED WITH INTENTION.</span>
-    <span>LAGOS, NIGERIA</span>
-    <span>BACK TO THE BEGINNING ↑</span>
-  </div>
-
-</footer>
 
     </main>
   )

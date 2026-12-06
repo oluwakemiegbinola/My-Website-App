@@ -1,8 +1,11 @@
+
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "prof-adefila-website",
-  "compatibility_date": "2026-12-03",
+  "name": "oluwakemi-egbinola",
+  "compatibility_date": "2026-11-30",
+  "main": "./worker/index.ts",
   "assets": {
     "not_found_handling": "single-page-application"
   }
 }
+
