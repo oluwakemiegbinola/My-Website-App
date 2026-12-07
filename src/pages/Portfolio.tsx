@@ -2,12 +2,16 @@
 import { useCallback, useEffect, useState } from 'react'
 import './Portfolio.css'
 
+
 type Project = {
   name: string
   cover: string
   color: string
+  accentColor?: string
   feature?: string
   url?: string
+  link?: string
+  external?: boolean
   year: number
   category: string
   overview: string
@@ -15,6 +19,7 @@ type Project = {
   features: string[]
   architecture: string
 }
+
 
 const projects: Project[] = [
   {
@@ -36,19 +41,47 @@ const projects: Project[] = [
     architecture:
       'A website organised around its public-facing pages, content and service information. The exact application structure and integrations should be documented against the project source.',
   },
-  {
-    name: 'Brun Cafe',
-    cover: 'brun-cafe-cover.jpg',
-    color: '#76513F',
-    year: 2025,
-    category: 'FOOD & BEVERAGE',
-    overview:
-      'A food-and-beverage web project focused on presenting the brand and its offerings through a dedicated digital experience.',
-    stack: ['Web development', 'Specific frameworks and APIs to be confirmed'],
-    features: ['Brand presentation', 'Food-and-beverage content', 'Website navigation'],
-    architecture:
-      'A brand-focused website structure. Add the confirmed frontend, backend, data and integration details for this project.',
-  },
+ {
+  name: 'Stylique',
+  cover: 'stylique-cover.jpg',
+  color: '#D96B91',
+  accentColor: '#F8DCE7',
+  url: 'https://www.stylique.co.za/',
+  year: 2026,
+  category: 'BEAUTY TECHNOLOGY & DIGITAL MARKETPLACE',
+  overview:
+    'Stylique is a beauty technology platform designed to simplify how customers discover, connect with and book trusted beauty professionals across South Africa. The platform brings together salons, barbers, nail technicians, makeup artists, spas and skincare specialists in one convenient digital marketplace. Through its website and mobile application, customers can explore beauty services, compare professionals, request appointments and manage their bookings, while beauty businesses gain digital visibility and tools to grow their customer base.',
+  stack: [
+    'Web application development',
+    'Mobile application development',
+    'Responsive user interface design',
+    'Marketplace architecture',
+    'Appointment booking integration',
+    'Vendor management system',
+    'Payment integration',
+    'Real-time notifications',
+    'Customer and vendor communication'
+  ],
+  features: [
+    'Beauty professional discovery and search',
+    'Verified salon and beauty vendor profiles',
+    'Service listings and category browsing',
+    'Appointment booking and scheduling',
+    'Booking confirmations and reminders',
+    'Direct customer-to-vendor messaging',
+    'Customer reviews and professional discovery',
+    'Vendor registration and onboarding',
+    'Business profiles and service management',
+    'Vendor booking and earnings dashboard',
+    'Payment and commission management',
+    'Favourite professionals and repeat bookings',
+    'Customer appointment management',
+    'Google Play and Huawei AppGallery availability',
+    'Responsive web and mobile experiences'
+  ],
+  architecture:
+    'Stylique is structured as a multi-sided digital marketplace connecting customers with independent beauty professionals and service providers. Its web and mobile experiences support customer discovery, vendor profiles, service catalogues and appointment booking workflows. Dedicated vendor functionality supports business onboarding, booking management and marketplace visibility, while customer-facing features provide appointment updates, messaging and booking management. The platform is designed to bring beauty discovery, service management and customer engagement together in a connected digital ecosystem.'
+},
   {
     name: 'Talkglam',
     cover: 'talkglam-cover.jpg',
@@ -63,18 +96,44 @@ const projects: Project[] = [
       'A content-led website structure. Add the confirmed application architecture and integrations for this project.',
   },
   {
-    name: 'Superblock',
-    cover: 'superblock-cover.jpg',
-    color: '#345A91',
-    year: 2025,
-    category: 'BUSINESS & TECHNOLOGY',
-    overview:
-      'A business-and-technology web project created to give its brand and digital offering an online presence.',
-    stack: ['Web development', 'Specific frameworks and APIs to be confirmed'],
-    features: ['Business presentation', 'Technology-focused content', 'Website navigation'],
-    architecture:
-      'A business-focused website structure. Add the confirmed frontend, backend and service integrations for this project.',
-  },
+  name: 'Swissquote',
+  cover: 'swissquote-cover.jpg',
+  color: '#E30613',
+  accentColor: '#FFFFFF',
+  url: 'https://www.swissquote.com/',
+  year: 2025,
+  category: 'FINTECH, DIGITAL BANKING & INVESTMENT TECHNOLOGY',
+  overview:
+    'Swissquote is a Swiss digital banking and financial technology platform that brings together online banking, investment management and multi-asset trading. Its digital ecosystem enables individuals and businesses to manage finances, explore global financial markets and access investment opportunities through an integrated web and mobile experience. The platform combines traditional banking services with modern financial technology, offering access to stocks, ETFs, cryptocurrencies, forex, bonds and other financial instruments.',
+  stack: [
+    'Digital banking platform',
+    'Web application development',
+    'Mobile application development',
+    'Financial technology integration',
+    'Real-time market data integration',
+    'Trading and investment infrastructure',
+    'Secure financial services architecture',
+    'API-driven application services'
+  ],
+  features: [
+    'Online banking and multi-currency accounts',
+    'Mobile banking and financial management app',
+    'Stock, ETF and cryptocurrency trading',
+    'Forex and CFD trading capabilities',
+    'Investment portfolio management',
+    'Real-time market prices and financial news',
+    'Interactive charts and market analysis tools',
+    'Customisable trading dashboards and watchlists',
+    'Price alerts and investment notifications',
+    'Savings plans and automated investment solutions',
+    'Digital payment and debit card services',
+    'Secure account access and transaction management',
+    'Financial education and investment resources',
+    'Cross-platform access through web and mobile'
+  ],
+  architecture:
+    'Swissquote operates as an integrated digital financial services ecosystem, combining web-based banking, dedicated trading platforms and mobile applications. Its architecture supports financial account management, multi-asset trading, investment portfolios, market information and digital payment services. The platform brings together secure financial infrastructure, real-time market data, analytical tools and account services to deliver a connected experience across desktop and mobile devices.'
+},
   {
     name: 'Coca-Cola',
     cover: 'cocacola-cover.jpg',
@@ -88,19 +147,39 @@ const projects: Project[] = [
     architecture:
       'A standalone brand-experience project. Add the confirmed implementation details and clarify whether this was a concept or commissioned work.',
   },
-  {
-    name: 'CAS Models',
-    cover: 'cas-models-cover.jpg',
-    color: '#68517F',
-    year: 2025,
-    category: 'FASHION & MODELING',
-    overview:
-      'A fashion-and-modeling web project designed to present the brand and its work in a digital format.',
-    stack: ['Web development', 'Specific frameworks and APIs to be confirmed'],
-    features: ['Model and brand presentation', 'Visual content', 'Website navigation'],
-    architecture:
-      'A visually led website structure. Add the confirmed content-management, frontend and backend details.',
-  },
+ {
+  name: 'Annapurna',
+  cover: 'annapurna-cover.jpg',
+  color: '#F2C300',
+  accentColor: '#111111',
+  url: 'https://www.annapurna.com/',
+  year: 2024,
+  category: 'ENTERTAINMENT, FILM & INTERACTIVE MEDIA',
+  overview:
+    'Annapurna is a creative entertainment company bringing together visionary storytelling, independent film production, television, video game publishing, animation and theatre. Its digital experience serves as a central showcase for its creative portfolio, presenting films, interactive entertainment, television productions and theatrical works through a distinctive cinematic interface. The website reflects the company’s commitment to artistic expression, original storytelling and creative collaboration.',
+  stack: [
+    'Web development',
+    'Responsive web design',
+    'Interactive user interface',
+    'Digital content presentation',
+    'Media and portfolio integration',
+    'Creative visual storytelling'
+  ],
+  features: [
+    'Cinematic homepage and visual presentation',
+    'Film production portfolio',
+    'Interactive video game portfolio',
+    'Television and theatre categories',
+    'Animation and creative project showcase',
+    'Project discovery and content navigation',
+    'Company information and creative identity',
+    'News and announcements section',
+    'Careers and recruitment information',
+    'Responsive digital experience'
+  ],
+  architecture:
+    'Annapurna’s website is structured as a content-driven corporate entertainment platform. Its architecture organises creative productions into distinct categories, including film, interactive entertainment, television, theatre and animation. A visually immersive presentation, project listings and intuitive navigation create a unified digital experience for audiences, filmmakers, creative partners and industry professionals.'
+},
   {
     name: 'Eclat Organics',
     cover: 'eclat-cover.jpg',
@@ -140,19 +219,35 @@ const projects: Project[] = [
     architecture:
       'A tools-oriented application structure. Add the specific tools, processing logic, APIs and technologies used.',
   },
-  {
-    name: 'Skills',
-    cover: 'skills-cover.jpg',
-    color: '#287D7A',
-    year: 2024,
-    category: 'DIGITAL PLATFORM',
-    overview:
-      'A digital-platform project centred on skills, learning or professional development.',
-    stack: ['Web development', 'Specific frameworks and APIs to be confirmed'],
-    features: ['Platform presentation', 'Skills-focused content', 'Structured navigation'],
-    architecture:
-      'A platform-oriented website structure. Add the confirmed user, content, data and service architecture.',
-  },
+ 
+{
+  name: 'Class Time',
+  cover: 'class-time-cover.jpg',
+  color: '#287D7A',
+  year: 2024,
+  category: 'DIGITAL PLATFORM',
+  url: 'https://www.classtime.com/',
+  link: 'https://www.classtime.com/',
+  external: true,
+  overview:
+    'A digital learning and assessment platform inspired by Classtime, designed to support interactive learning, online assessments, and student progress monitoring.',
+  stack: [
+    'Web development',
+    'Interactive learning tools',
+    'Assessment and progress tracking',
+  ],
+  features: [
+    'Interactive learning experience',
+    'Online quizzes and assessments',
+    'Student progress tracking',
+    'Classroom learning tools',
+    'Structured platform navigation',
+    'Responsive interface',
+  ],
+  architecture:
+    'A platform-oriented website structure with dedicated sections for learning content, assessments, and student progress.',
+},
+
   {
     name: 'RAD',
     cover: 'rad-cover.jpg',
@@ -203,18 +298,28 @@ const projects: Project[] = [
 },
 
   {
-    name: 'Clouds',
-    cover: 'clouds-cover.jpg',
-    color: '#B8A9A1',
-    year: 2024,
-    category: 'CREATIVE PROJECT',
-    overview:
-      'A creative digital project built around a distinct visual identity and web presentation.',
-    stack: ['Web development', 'Specific frameworks and APIs to be confirmed'],
-    features: ['Visual presentation', 'Creative content', 'Responsive layout'],
-    architecture:
-      'A creative web experience. Add the confirmed application structure and implementation details.',
-  },
+  name: 'GTI Securities',
+  cover: 'gti-securities-cover.jpg',
+  color: '#174A8B',
+  year: 2024,
+  category: 'FINANCIAL SERVICES',
+  overview:
+    'A corporate website experience for GTI Securities Limited, presenting its board of directors, leadership profiles, and institutional credibility within Nigeria’s financial services industry.',
+  stack: [
+    'Web development',
+    'Corporate website design',
+    'Responsive interface',
+  ],
+  features: [
+    'Board of Directors profiles',
+    'Corporate leadership presentation',
+    'Professional company information',
+    'Responsive website layout',
+  ],
+  architecture:
+    'A corporate information experience structured to present leadership profiles and company information through a clear, professional interface. The Board of Directors page highlights the experience and credentials of GTI Securities Limited’s leadership.',
+  url: 'https://securities.gti.com.ng/board-of-directors/',
+},
   {
     name: 'Bizzjump',
     cover: 'bizzjump-cover.jpg',
@@ -334,7 +439,7 @@ export default function Portfolio() {
       <span className="portfolio-artwork-fallback">
         <small>PORTFOLIO VOLUME</small>
         <strong>{project.name}</strong>
-        <span>{project.year} / ADEFILA</span>
+        <span>{project.year} / EGBINOLA</span>
       </span>
     </div>
   )
