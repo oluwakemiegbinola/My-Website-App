@@ -1,7 +1,14 @@
 
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 export default function Footer() {
+  const location = useLocation()
+
+  // Hide footer only on the portfolio page
+  if (location.pathname === '/portfolio') {
+    return null
+  }
+
   return (
     <footer className="kem-footer">
       <div className="kem-footer-top">
